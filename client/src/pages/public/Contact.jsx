@@ -21,7 +21,7 @@ const Contact = () => {
     if (!formData.first_name || !formData.last_name || !formData.mobile_number || !formData.message) {
       return toast.error("Please fill in all required fields.");
     }
-
+ 
     try {
       setIsSubmitting(true);
       toast.loading("Sending message...", { id: "contact" });

@@ -357,7 +357,7 @@ const Students = () => {
                 activeFilterCount > 0
                   ? "bg-orange-50 border-orange-200 text-[#f97316]"
                   : "bg-white border-gray-200 text-gray-600 hover:bg-gray-50"
-              }`}
+              }`} 
             >
               <Filter size={16} />
               <span className="hidden lg:inline">Filter</span>

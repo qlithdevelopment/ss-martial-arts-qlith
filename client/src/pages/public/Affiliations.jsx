@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Phone, MapPin, Building2 } from "lucide-react";
+import { Phone, MapPin, Building2, ArrowRight } from "lucide-react";
 import api from "../../api/axios";
 import SectionHeader from "../../components/SectionHeader";
 import AffiliationDetailModal from "../../components/public/AffiliationDetailModal";
+import AffiliationApplicationModal from "../../components/public/AffiliationApplicationModal";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL.replace(/\/api\/?$/, "");
 
@@ -28,6 +29,7 @@ const Affiliation = () => {
   const [affiliations, setAffiliations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedAffiliation, setSelectedAffiliation] = useState(null);
+  const [isApplicationOpen, setIsApplicationOpen] = useState(false);
 
   useEffect(() => {
     const fetchAffiliations = async () => {
@@ -55,6 +57,7 @@ const Affiliation = () => {
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
+          className=" flex justify-between items-center flex-col md:flex-row"
         >
           <SectionHeader
             label="Our Network"
@@ -62,6 +65,14 @@ const Affiliation = () => {
             titleColor="text-black"
             highlight="AFFILIATIONS"
           />
+
+          <button
+            onClick={() => setIsApplicationOpen(true)}
+            className="flex items-center gap-1 bg-primary2 text-white animate-bounce px-5 py-2 rounded-full text-[10px] xl:text-[12px] font-black tracking-widest uppercase transition-all duration-300 hover:bg-orange-600 hover:scale-105 shadow-[0_0_15px_rgba(249,115,22,0.4)]"
+          >
+            Become an Affiliated Partner
+            <ArrowRight size={14} className="ml-1" />
+          </button>
         </motion.div>
 
         {/* Bento Grid */}
@@ -149,6 +160,10 @@ const Affiliation = () => {
         affiliation={selectedAffiliation}
         onClose={() => setSelectedAffiliation(null)}
         getImageUrl={getImageUrl}
+      />
+      <AffiliationApplicationModal
+        isOpen={isApplicationOpen}
+        onClose={() => setIsApplicationOpen(false)}
       />
     </section>
   );

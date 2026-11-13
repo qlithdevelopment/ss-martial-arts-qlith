@@ -23,6 +23,8 @@ import {
   GraduationCap,
   Mail,
   Phone,
+  PartyPopperIcon,
+  HourglassIcon,
 } from "lucide-react";
 import ConfirmModal from "../components/admin/reusecomponents/ConfirmationModal";
 const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
@@ -105,6 +107,11 @@ const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
       path: "/admin/affiliations",
       label: "Affiliations",
       icon: <Handshake className="w-5 h-5 shrink-0" strokeWidth={1.5} />,
+    },
+    {
+      path: "/admin/affiliation-requests",
+      label: "Affiliation Requests",
+      icon: <HourglassIcon className="w-5 h-5 shrink-0" strokeWidth={1.5} />,
     },
     {
       path: "/admin/testimonials",

@@ -48,6 +48,7 @@ import Loader from "../components/Loader";
 import BlogDetail from "../pages/public/BlogDetail";
 import WelcomeScreen from "../components/WelcomeScreen";
 import BeltAchievement from "../pages/public/BeltAchievement";
+import AffiliationRequests from "../pages/admin/AffiliationRequests";
 
 const AppRoutes = () => {
   const { user, loading } = useAuth();
@@ -123,6 +124,7 @@ const AppRoutes = () => {
         <Route path="/admin/affiliations" element={<Affiliations />} />
         <Route path="/admin/testimonials" element={<Testimonials />} />
         <Route path="/admin/news" element={<AdminNews />} />
+        <Route path="/admin/affiliation-requests" element={<AffiliationRequests />} />
       </Route>
 
       {/* STUDENT */}

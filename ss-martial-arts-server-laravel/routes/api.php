@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AffiliationApplicationController;
 use App\Http\Controllers\AffiliationController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BatchController;
@@ -49,6 +50,8 @@ Route::get('/affiliations', [AffiliationController::class, 'index']);
 
 Route::get('/testimonials', [TestimonialController::class, 'index']);
 Route::get('/news', [NewsController::class, 'index']);
+
+Route::post('/affiliation-applications', [AffiliationApplicationController::class, 'store']);
 
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -141,7 +144,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/news', [NewsController::class, 'store']);
         Route::put('/news/{id}', [NewsController::class, 'update']);
         Route::delete('/news/{id}', [NewsController::class, 'destroy']);
+
+        Route::get('/affiliation-applications', [AffiliationApplicationController::class, 'index']);
+        Route::get('/affiliation-applications/{id}', [AffiliationApplicationController::class, 'show']);
+        Route::put('/affiliation-applications/{id}', [AffiliationApplicationController::class, 'update']);
+        Route::delete('/affiliation-applications/{id}', [AffiliationApplicationController::class, 'destroy']);
     });
-
-
 });

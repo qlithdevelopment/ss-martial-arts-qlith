@@ -22,7 +22,7 @@ return new class extends Migration
             $table->decimal('height', 5, 2)->nullable(); // e.g. in cm
             $table->decimal('weight', 5, 2)->nullable(); // e.g. in kg
             $table->text('address')->nullable();
-            $table->string('mobile_number')->unique();
+            $table->string('mobile_number');
             $table->date('joining_date')->nullable();
             $table->string('email')->nullable();
             $table->string('reg_no')->unique();

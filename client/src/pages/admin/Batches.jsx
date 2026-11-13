@@ -327,13 +327,13 @@ const Batches = () => {
             <span className="hidden lg:inline">Add Batch</span>
           </button>
         </div>
-      </div>
+      </div> 
 
       {viewBatch ? (
         <div className="relative -top-35 md:-top-20 ">
           <ViewBatch
             batch={selectedBatch}
-            onBack={() => {
+            onBack={() => { 
               setViewBatch(false);
               setSelectedBatch(null);
             }}
