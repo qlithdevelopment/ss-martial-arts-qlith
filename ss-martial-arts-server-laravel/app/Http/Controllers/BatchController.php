@@ -51,9 +51,9 @@ class BatchController extends Controller
         try {
             $validated = $request->validate([
                 'name' => 'required|string|unique:batches,name|max:255',
-                'date' => 'required|date',
-                'enddate' => 'required|date|after_or_equal:date',
-                'total_fee' => 'required|numeric|min:0',
+                'date' => 'nullable|date', 
+                'enddate' => 'nullable|date|after_or_equal:date',
+                'total_fee' => 'nullable|numeric|min:0',
                 'status' => 'nullable|in:active,inactive',
                 'notes' => 'nullable|string',
             ]);
@@ -107,11 +107,11 @@ class BatchController extends Controller
 
             $validated = $request->validate([
                 'name' => 'sometimes|required|string|max:255|unique:batches,name,' . $id,
-                'date' => 'sometimes|required|date',
-                'enddate' => 'sometimes|required|date|after_or_equal:date',
-                'total_fee' => 'sometimes|required|numeric|min:0',
+                'date' => 'sometimes|nullable|date',
+                'enddate' => 'sometimes|nullable|date|after_or_equal:date',
+                'total_fee' => 'sometimes|nullable|numeric|min:0',
                 'status' => 'sometimes|required|in:active,inactive',
-                'notes' => 'nullable|string', // Validated during update
+                'notes' => 'nullable|string', 
             ]);
 
             $batch->update($validated);

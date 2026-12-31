@@ -34,7 +34,7 @@ export const programsData = [
       },
       {
         question: "What age can a child start karate?",
-        answer: "Most academies accept children from around 4–6 years old, with classes structured by age group so younger kids focus on coordination, discipline, and basic movement before progressing to technical striking."
+        answer: "Most academies accept children from around 2–3 years old, with classes structured by age group so younger kids focus on coordination, discipline, and basic movement before progressing to technical striking."
       },
       {
         question: "Do I need to be fit before joining karate classes?",

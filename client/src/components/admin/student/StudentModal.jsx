@@ -65,7 +65,6 @@ const StudentModal = ({ isOpen, onClose, student = null, onSuccess }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [passwordTouched, setPasswordTouched] = useState(false);
 
-  // Reset / prefill form whenever the modal opens
   useEffect(() => {
     if (!isOpen) return;
 
@@ -87,15 +86,12 @@ const StudentModal = ({ isOpen, onClose, student = null, onSuccess }) => {
             : 0,
       });
     } else {
-      setFormData(emptyFormData);
+      setFormData({ ...emptyFormData });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, student]);
 
-  // Auto-generate password from DOB + mobile number, create mode only
   useEffect(() => {
-    if (isEdit) return;
-    if (passwordTouched) return;
+    if (isEdit || passwordTouched) return;
 
     const digitsOnly = (formData.mobile_number || "").replace(/\D/g, "");
     const last4 = digitsOnly.slice(-4);
@@ -104,9 +100,16 @@ const StudentModal = ({ isOpen, onClose, student = null, onSuccess }) => {
 
     if (last4.length === 4 && birthDayMonth) {
       const generated = `${birthDayMonth}${last4}`;
-      setFormData((prev) =>
-        prev.password === generated ? prev : { ...prev, password: generated }
-      );
+
+      setFormData((prev) => ({
+        ...prev,
+        password: generated,
+      }));
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        password: "",
+      }));
     }
   }, [formData.mobile_number, formData.date_of_birth, isEdit, passwordTouched]);
 
@@ -182,6 +185,7 @@ const StudentModal = ({ isOpen, onClose, student = null, onSuccess }) => {
 
               <form
                 onSubmit={handleSave}
+                autoComplete="off"
                 className="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4"
               >
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -286,8 +290,7 @@ const StudentModal = ({ isOpen, onClose, student = null, onSuccess }) => {
 
                   <div className="flex flex-col gap-1.5">
                     <label className="text-[10px] font-bold text-gray-500 uppercase tracking-widest flex items-center gap-1.5">
-                      <Ruler size={12} className="text-[#f97316]" /> HEIGHT
-                      (cm)
+                      <Ruler size={12} className="text-[#f97316]" /> HEIGHT (cm)
                     </label>
                     <input
                       type="number"
@@ -364,8 +367,8 @@ const StudentModal = ({ isOpen, onClose, student = null, onSuccess }) => {
 
                   <div className="flex flex-col gap-1.5">
                     <label className="text-[10px] font-bold text-gray-500 uppercase tracking-widest flex items-center gap-1.5">
-                      <ScanLine size={12} className="text-[#f97316]" /> ID
-                      PROOF NAME
+                      <ScanLine size={12} className="text-[#f97316]" /> ID PROOF
+                      NAME
                     </label>
                     <input
                       type="text"
@@ -414,6 +417,8 @@ const StudentModal = ({ isOpen, onClose, student = null, onSuccess }) => {
                     </label>
                     <input
                       type="email"
+                      autoComplete="off"
+                      name="student_email_entry"
                       placeholder="john@example.com"
                       value={formData.email}
                       onChange={(e) =>
@@ -457,13 +462,15 @@ const StudentModal = ({ isOpen, onClose, student = null, onSuccess }) => {
                         type={showPassword ? "text" : "password"}
                         readOnly={isEdit}
                         required={!isEdit}
+                        autoComplete="new-password"
+                        name="student_password_entry"
                         placeholder="••••••••"
                         value={formData.password}
                         onChange={(e) => {
                           setPasswordTouched(true);
                           setFormData({
                             ...formData,
-                            password: e.target.value,
+                            password: e.target.value, 
                           });
                         }}
                         className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 pr-11 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#f97316]/20 focus:border-[#f97316] transition-all font-medium placeholder:text-gray-400"
@@ -474,21 +481,25 @@ const StudentModal = ({ isOpen, onClose, student = null, onSuccess }) => {
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#f97316] transition-colors"
                         tabIndex={-1}
                       >
-                        {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                        {showPassword ? (
+                          <EyeOff size={16} />
+                        ) : (
+                          <Eye size={16} />
+                        )}
                       </button>
                     </div>
                     {!isEdit && !passwordTouched && formData.password && (
                       <p className="text-[11px] text-gray-400 mt-0.5">
-                        Auto-generated from DOB (DDMM) + last 4 digits of
-                        mobile number.
+                        Auto-generated from DOB (DDMM) + last 4 digits of mobile
+                        number.
                       </p>
                     )}
                   </div>
 
                   <div className="flex flex-col gap-1.5">
                     <label className="text-[10px] font-bold text-gray-500 uppercase tracking-widest flex items-center gap-1.5">
-                      <Calendar size={12} className="text-[#f97316]" />{" "}
-                      JOINING DATE
+                      <Calendar size={12} className="text-[#f97316]" /> JOINING
+                      DATE
                     </label>
                     <input
                       type="date"
@@ -567,8 +578,8 @@ const StudentModal = ({ isOpen, onClose, student = null, onSuccess }) => {
 
                   <div className="flex flex-col gap-1.5">
                     <label className="text-[10px] font-bold text-gray-500 uppercase tracking-widest flex items-center gap-1.5">
-                      <IndianRupee size={12} className="text-[#f97316]" />{" "}
-                      TOTAL FEE *
+                      <IndianRupee size={12} className="text-[#f97316]" /> TOTAL
+                      FEE 
                     </label>
                     <input
                       type="number"
@@ -588,8 +599,7 @@ const StudentModal = ({ isOpen, onClose, student = null, onSuccess }) => {
 
                   <div className="flex flex-col gap-1.5">
                     <label className="text-[10px] font-bold text-gray-500 uppercase tracking-widest flex items-center gap-1.5">
-                      <Activity size={12} className="text-[#f97316]" /> STATUS
-                      *
+                      <Activity size={12} className="text-[#f97316]" /> STATUS *
                     </label>
                     <select
                       value={String(formData.status)}

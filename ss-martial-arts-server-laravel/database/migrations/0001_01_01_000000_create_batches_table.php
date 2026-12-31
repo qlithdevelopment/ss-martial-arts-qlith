@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('batches', function (Blueprint $table) {
             $table->id();
             $table->string('name')->unique();
-            $table->date('date');
-            $table->date('enddate');
-            $table->decimal('total_fee', 10, 2);
+            $table->date('date')->nullable();
+            $table->date('enddate')->nullable();
+            $table->decimal('total_fee', 10, 2)->nullable();
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->text('notes')->nullable();
             $table->timestamps();

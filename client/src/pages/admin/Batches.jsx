@@ -144,56 +144,6 @@ const Batches = () => {
     }
   };
 
-  const filteredBatches = batches.filter((b) =>
-    b.name.toLowerCase().includes(search.toLowerCase()),
-  );
-
-  const paginatedBatches = filteredBatches.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage,
-  );
-
-  const getDuration = (startDate, endDate) => {
-    const start = new Date(startDate);
-    const end = new Date(endDate);
-
-    if (start > end) return "Invalid Date";
-
-    let current = new Date(start);
-
-    // Calculate years
-    let years = end.getFullYear() - current.getFullYear();
-    current.setFullYear(current.getFullYear() + years);
-
-    if (current > end) {
-      years--;
-      current.setFullYear(current.getFullYear() - 1);
-    }
-
-    // Calculate months
-    let months =
-      (end.getFullYear() - current.getFullYear()) * 12 +
-      (end.getMonth() - current.getMonth());
-
-    current.setMonth(current.getMonth() + months);
-
-    if (current > end) {
-      months--;
-      current.setMonth(current.getMonth() - 1);
-    }
-
-    // Calculate days
-    const days = Math.floor((end - current) / (1000 * 60 * 60 * 24));
-
-    const parts = [];
-
-    if (years > 0) parts.push(`${years} Year${years > 1 ? "s" : ""}`);
-    if (months > 0) parts.push(`${months} Month${months > 1 ? "s" : ""}`);
-    if (days > 0) parts.push(`${days} Day${days > 1 ? "s" : ""}`);
-
-    return parts.length ? parts.join(" ") : "0 Days";
-  };
-  // ── AdminTable column definitions ──────────────────────────────────────────
 
   const columns = [
     {
@@ -231,14 +181,7 @@ const Batches = () => {
         </div>
       ),
     },
-    {
-      header: "Duration",
-      render: (_, row) => (
-        <div className="flex items-center gap-2 text-gray-600">
-          <span>{getDuration(row.date, row.enddate)}</span>
-        </div>
-      ),
-    },
+   
     {
       header: "Total Fee",
       accessor: "total_fee",
@@ -432,11 +375,10 @@ const Batches = () => {
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-gray-500 uppercase tracking-widest flex items-center gap-1.5">
                         <Calendar size={12} className="text-[#f97316]" /> START
-                        DATE *
+                        DATE 
                       </label>
                       <input
                         type="date"
-                        required
                         value={formData.date}
                         onChange={(e) =>
                           setFormData({ ...formData, date: e.target.value })
@@ -448,11 +390,10 @@ const Batches = () => {
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-gray-500 uppercase tracking-widest flex items-center gap-1.5">
                         <Calendar size={12} className="text-[#f97316]" /> END
-                        DATE *
+                        DATE 
                       </label>
                       <input
                         type="date"
-                        required
                         value={formData.enddate}
                         onChange={(e) =>
                           setFormData({ ...formData, enddate: e.target.value })
@@ -464,11 +405,10 @@ const Batches = () => {
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-gray-500 uppercase tracking-widest flex items-center gap-1.5">
                         <IndianRupee size={12} className="text-[#f97316]" />{" "}
-                        TOTAL FEE *
+                        TOTAL FEE 
                       </label>
                       <input
                         type="number"
-                        required
                         min="0"
                         step="0.01"
                         placeholder="e.g. 500.00"

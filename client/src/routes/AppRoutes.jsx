@@ -20,7 +20,6 @@ import FAQ from "../pages/public/FAQ";
 import Login from "../pages/public/Login";
 import Contact from "../pages/public/Contact";
 import Blog from "../pages/public/Blog";
-import FindStudent from "../pages/public/FindStudent";
 import Affiliation from "../pages/public/Affiliations";
 import AllPrograms from "../pages/public/AllPrograms";
 import ProgramDetail from "../pages/public/ProgramsDetail";
@@ -94,8 +93,6 @@ const AppRoutes = () => {
         <Route path="/login" element={<RedirectIfAuthenticated />} />
       </Route>
 
-      {/* STANDALONE PUBLIC PAGES */}
-      {/* <Route path="/find-student" element={<FindStudent />} /> */}
 
       {/* ADMIN ROUTES */}
       <Route

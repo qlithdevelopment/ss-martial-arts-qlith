@@ -52,6 +52,7 @@ Route::get('/testimonials', [TestimonialController::class, 'index']);
 Route::get('/news', [NewsController::class, 'index']);
 
 Route::post('/affiliation-applications', [AffiliationApplicationController::class, 'store']);
+Route::get('/belts', [BeltController::class, 'index']);
 
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -132,7 +133,6 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/student-payments/{id}', [StudentPaymentController::class, 'destroy']);
 
 
-        Route::get('/belts', [BeltController::class, 'index']);
         Route::post('/belts', [BeltController::class, 'store']);
         Route::get('/belts/{belt}', [BeltController::class, 'show']);
         Route::get('/belts/user/{userId}', [BeltController::class, 'getBeltsByUser']);

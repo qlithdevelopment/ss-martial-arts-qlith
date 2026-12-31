@@ -19,7 +19,7 @@ import {
 import axiosInstance from "../../api/axios.js";
 import { getBeltColor } from "../../components/CommonFormats.js";
 import { Link } from "react-router-dom";
-import logo from "../../assets/logo/Logo_low.png";
+import logo from "../../assets/logo/Logo_compress.png";
 
 import {
   Card,

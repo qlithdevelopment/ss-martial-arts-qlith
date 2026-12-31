@@ -25,7 +25,8 @@ class StudentController extends Controller
 
             $search = $request->query('search');
             $batchId = $request->query('batch_id');
-            $paymentStatus = $request->query('payment_status'); // 'paid' | 'pending'
+            $paymentStatus = $request->query('payment_status');
+            $status = $request->query('status');
 
             $query = User::leftJoin('batches', 'users.batch_id', '=', 'batches.id')
                 ->where('users.role', 'student')
@@ -91,6 +92,12 @@ class StudentController extends Controller
                 $query->where('users.is_full_payment', true);
             } elseif ($paymentStatus === 'pending') {
                 $query->where('users.is_full_payment', false);
+            }
+
+            if ($status === 'active') {
+                $query->where('users.status', true);
+            } elseif ($status === 'inactive') {
+                $query->where('users.status', false);
             }
 
             $students = $query->latest('users.created_at')->paginate($perPage);
@@ -441,7 +448,6 @@ class StudentController extends Controller
             ) {
                 Storage::disk('public')->delete($student->profile_image);
             }
-            
             $student->delete();
 
             return response()->json([
@@ -477,20 +483,17 @@ class StudentController extends Controller
                 'message' => 'Avatar updated successfully.',
                 'avatar' => $student->avatar
             ], 200);
-
         } catch (\Illuminate\Validation\ValidationException $e) {
             return response()->json([
                 'success' => false,
                 'message' => 'Validation failed.',
                 'errors' => $e->errors()
             ], 422);
-
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json([
                 'success' => false,
                 'message' => 'Student not found.'
             ], 404);
-
         } catch (Exception $e) {
             return response()->json([
                 'success' => false,
@@ -512,13 +515,11 @@ class StudentController extends Controller
                 'success' => true,
                 'avatar' => $student->avatar
             ], 200);
-
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json([
                 'success' => false,
                 'message' => 'Student not found.'
             ], 404);
-
         } catch (Exception $e) {
             return response()->json([
                 'success' => false,
@@ -545,7 +546,6 @@ class StudentController extends Controller
                     'is_full_payment' => $user->is_full_payment,
                 ]
             ]);
-
         } catch (Exception $e) {
 
             return response()->json([
@@ -553,7 +553,6 @@ class StudentController extends Controller
                 'message' => 'Something went wrong.',
                 'error' => $e->getMessage(),
             ], 500);
-
         }
     }
 
@@ -586,7 +585,6 @@ class StudentController extends Controller
                 'message' => 'Profile image updated successfully.',
                 'profile_image' => $student->profile_image,
             ], 200);
-
         } catch (\Illuminate\Validation\ValidationException $e) {
 
             return response()->json([
@@ -594,14 +592,12 @@ class StudentController extends Controller
                 'message' => $e->validator->errors()->first(),
                 'errors' => $e->errors(),
             ], 422);
-
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
 
             return response()->json([
                 'success' => false,
                 'message' => 'Student not found.',
             ], 404);
-
         } catch (Exception $e) {
 
             return response()->json([

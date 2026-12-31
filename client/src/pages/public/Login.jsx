@@ -95,7 +95,11 @@ const Login = () => {
           {/* Header */}
           <div className="mb-6 sm:mb-10 text-center">
             <Link to="/">
-              <img src={Logo} alt="Logo" className="h-10 sm:h-10 md:h-16 m-auto object-contain" />
+              <img
+                src={Logo}
+                alt="Logo"
+                className="h-10 sm:h-10 md:h-16 m-auto object-contain"
+              />
             </Link>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-normal text-white mb-2 tracking-tight mt-8">
               Welcome back
@@ -105,12 +109,19 @@ const Login = () => {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4 sm:gap-6">
+          <form
+            onSubmit={handleSubmit}
+            className="flex flex-col gap-4 sm:gap-6"
+            autoComplete="on"
+          >
             {/* E-mail / Registration Input */}
             <div className="flex flex-col gap-1.5 sm:gap-2">
-              <label className="text-white text-xs sm:text-sm font-medium">Registration Number</label>
+              <label className="text-white text-xs sm:text-sm font-medium">
+                Registration Number
+              </label>
               <input
                 name="email"
+                autoComplete="username"
                 required
                 placeholder="Enter your registration number"
                 value={formData.email}
@@ -120,12 +131,15 @@ const Login = () => {
             </div>
 
             {/* Password Input */}
-            <div className="flex flex-col gap-1.5 sm:gap-2 relative">
-              <label className="text-white text-xs sm:text-sm font-medium">Password</label>
+            <div className="flex flex-col gap-1.5 sm:gap-2 relative"> 
+              <label className="text-white text-xs sm:text-sm font-medium">
+                Password
+              </label>
               <div className="relative w-full">
                 <input
                   type={showPassword ? "text" : "password"}
                   name="password"
+                  autoComplete="current-password"
                   placeholder="••••••••"
                   value={formData.password}
                   onChange={handleChange}

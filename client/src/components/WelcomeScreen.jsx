@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import CartoonAnimation from "./CartoonAnimation";
-import Logo from "../assets/logo/Logo_low.png";
 import Comp_logo from "../assets/logo/copressed_logo.png";
 
 const easing = [0.87, 0, 0.13, 1];

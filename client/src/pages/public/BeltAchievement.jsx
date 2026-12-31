@@ -11,8 +11,8 @@ const BELTS = [
   { name: "green", label: "Green", hex: "#15803d", textDark: false },
   { name: "blue", label: "Blue", hex: "#1d4ed8", textDark: false },
   { name: "purple", label: "Purple", hex: "#7c3aed", textDark: false },
-  { name: "maroon 1", label: "maroon 1", hex: "#dc2626", textDark: false },
-  { name: "maroon 2", label: "maroon 2", hex: "#dc2626", textDark: false },
+  { name: "maroon 1", label: "Maroon 1", hex: "#dc2626", textDark: false },
+  { name: "maroon 2", label: "Maroon 2", hex: "#dc2626", textDark: false },
   { name: "brown 1", label: "Brown 1", hex: "#4a2e2a", textDark: false },
   { name: "brown 2", label: "Brown 2", hex: "#4a2e2a", textDark: false },
   { name: "brown 3", label: "Brown 3", hex: "#4a2e2a", textDark: false },
@@ -23,8 +23,10 @@ const normalizeBeltName = (beltPosition = "") => {
   return beltPosition
     .toLowerCase()
     .trim()
+    .replace(/\bbelt\b/g, "")
     .replace(/[-_]+/g, " ")
-    .replace(/\s+/g, " ");
+    .replace(/\s+/g, " ")
+    .trim();
 };
 
 const Hii = () => {
@@ -57,11 +59,11 @@ const Hii = () => {
     const normalizedBelt = normalizeBeltName(beltName);
 
     return belts.filter((record) => {
-      const position = normalizeBeltName(record?.belt_position);
+      const position = normalizeBeltName(record?.latest_belt?.belt_position);
 
       if (!position) return false;
 
-      return position === normalizedBelt || position.includes(normalizedBelt);
+      return position === normalizedBelt;
     });
   };
 
@@ -237,7 +239,6 @@ const Hii = () => {
                       >
                         <div className="border-t border-gray-100 bg-gradient-to-br from-gray-50 via-white to-orange-50/40 p-2 md:p-4">
                           {students.length === 0 ? (
-                            /* No Students */
                             <div className="min-h-[300px] flex flex-col items-center justify-center text-center">
                               <div className="w-20 h-20 rounded-full bg-white border border-gray-200 shadow-sm flex items-center justify-center mb-5">
                                 <Award size={30} className="text-gray-300" />
@@ -254,9 +255,9 @@ const Hii = () => {
                             </div>
                           ) : (
                             /* Students */
-                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
+                            <div className="flex gap-3">
                               {students.map((record, studentIndex) => {
-                                const student = record.user;
+                                const student = record;
 
                                 return (
                                   <motion.div
@@ -272,6 +273,12 @@ const Hii = () => {
                                       <div className="min-w-0">
                                         <p className="text-sm sm:text-[13px] font-black text-gray-900 truncate">
                                           {student?.name || "Student"}
+                                          {studentIndex !==
+                                            students.length - 1 && (
+                                            <span className="pl-2 text-gray-400">
+                                              |
+                                            </span>
+                                          )}
                                         </p>
                                       </div>
                                     </div>

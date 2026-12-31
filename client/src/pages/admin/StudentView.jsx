@@ -53,6 +53,16 @@ const StudentView = () => {
   const [belts, setBelts] = useState([]);
   const [beltLoading, setBeltLoading] = useState(true);
 
+  const formatSlashDate = (dateStr) => {
+    if (!dateStr) return null;
+    const parts = String(dateStr).split(/[T ]/)[0].split("-");
+    if (parts.length === 3 && parts[0].length === 4) {
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+    const date = new Date(String(dateStr).replace(" ", "T"));
+    return isNaN(date.getTime()) ? dateStr : date.toLocaleDateString("en-GB");
+  };
+
   // Modals state
   const [isBeltModalOpen, setIsBeltModalOpen] = useState(false);
   const [isBeltEditMode, setIsBeltEditMode] = useState(false);
@@ -731,13 +741,7 @@ const StudentView = () => {
               <InfoField
                 icon={Calendar}
                 label="Date of Birth"
-                value={
-                  student.date_of_birth
-                    ? formatDate(
-                        new Date(student.date_of_birth).toLocaleDateString(),
-                      )
-                    : null
-                }
+                value={formatSlashDate(student.date_of_birth)}
               />
               <InfoField
                 icon={Ruler}

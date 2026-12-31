@@ -76,4 +76,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(Belt::class);
     }
+
+    public function latestBelt()
+    {
+        return $this->hasOne(Belt::class)->ofMany([
+            'date_of_issue' => 'max',
+            'id' => 'max',
+        ]);
+    }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Belt;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class BeltController extends Controller
@@ -10,17 +11,32 @@ class BeltController extends Controller
     public function index()
     {
         try {
-            $belts = Belt::with('user')->latest()->get();
+            $users = User::whereHas('belts')
+                ->select('users.id', 'users.name')
+                ->with([
+                    'latestBelt' => function ($query) {
+                        $query->select(
+                            'belts.id',
+                            'belts.user_id',
+                            'belts.kyu_no',
+                            'belts.belt_position',
+                            'belts.certification_no',
+                            'belts.date_of_issue'
+                        );
+                    }
+                ])
+                ->latest('users.created_at')
+                ->get();
 
             return response()->json([
                 'success' => true,
-                'message' => 'Belts fetched successfully.',
-                'data' => $belts,
+                'message' => 'Latest belts fetched successfully.',
+                'data' => $users,
             ]);
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
-                'message' => 'Failed to fetch belts.',
+                'message' => 'Failed to fetch latest belts.',
                 'error' => $e->getMessage(),
             ], 500);
         }
