@@ -14,8 +14,8 @@ const BELT_OPTIONS = [
   'Brown 1 Belt ',
   'Brown 2 Belt ',
   'Brown 3 Belt ',
-  'Red 1 Belt',
-  'Red 2 Belt',
+  'maroon 1 Belt',
+  'maroon 2 Belt',
   'Black Belt',
 ];
 

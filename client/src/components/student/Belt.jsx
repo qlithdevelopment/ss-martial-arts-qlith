@@ -27,7 +27,7 @@ export default function BeltTab({ beltRecords, loading, error }) {
   }
 
   return (
-    <div className=" overflow-x-auto gap-6 items-start bg-white rounded-xl">
+    <div className=" overflow-x-auto gap-6 items-start">
       <Belts belts={beltRecords} />
     </div>
   );
