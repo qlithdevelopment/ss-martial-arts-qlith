@@ -27,6 +27,18 @@ const PAYMENT_STATUS_OPTIONS = [
   { value: "pending", label: "Payment Pending" },
 ];
 
+const STATUS_OPTIONS = [
+  { value: "", label: "All Statuses" },
+  { value: "active", label: "Active" },
+  { value: "inactive", label: "Inactive" },
+];
+
+const isStudentActive = (value) =>
+  String(value) === "1" ||
+  value === true ||
+  value === "true" ||
+  String(value).toLowerCase() === "active";
+
 const Students = () => {
   const BASE_URL = import.meta.env.VITE_API_BASE_URL.replace(/\/api\/?$/, "");
   const [students, setStudents] = useState([]);
@@ -47,16 +59,21 @@ const Students = () => {
   const [pagination, setPagination] = useState({});
   const [page, setPage] = useState(1);
 
-  // ── Filters (batch + payment status) ─────────────────────────────────────
+  // ── Filters (batch + payment status + status) ───────────────────────────
   const [batches, setBatches] = useState([]);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [batchFilter, setBatchFilter] = useState(""); // batch id, "" = all
   const [paymentStatusFilter, setPaymentStatusFilter] = useState(""); // "" | "paid" | "pending"
+  const [statusFilter, setStatusFilter] = useState(""); // "" | "active" | "inactive"
   const filterRef = useRef(null);
+  const fetchRequestIdRef = useRef(0);
 
   const activeFilterCount = useMemo(
-    () => (batchFilter ? 1 : 0) + (paymentStatusFilter ? 1 : 0),
-    [batchFilter, paymentStatusFilter]
+    () =>
+      (batchFilter ? 1 : 0) +
+      (paymentStatusFilter ? 1 : 0) +
+      (statusFilter ? 1 : 0),
+    [batchFilter, paymentStatusFilter, statusFilter]
   );
 
   const openCreateModal = () => {
@@ -80,12 +97,12 @@ const Students = () => {
 
   useEffect(() => {
     setPage(1); // reset to page 1 whenever the search term or filters change
-  }, [debouncedSearch, batchFilter, paymentStatusFilter]);
+  }, [debouncedSearch, batchFilter, paymentStatusFilter, statusFilter]);
 
   // Fetch students whenever the page, search, or filters change
   useEffect(() => {
     fetchStudents();
-  }, [page, debouncedSearch, batchFilter, paymentStatusFilter]);
+  }, [page, debouncedSearch, batchFilter, paymentStatusFilter, statusFilter]);
 
   // Batches for the filter dropdown
   useEffect(() => {
@@ -113,6 +130,7 @@ const Students = () => {
   };
 
   const fetchStudents = async () => {
+    const requestId = ++fetchRequestIdRef.current;
     try {
       setIsLoadingData(true);
       const params = new URLSearchParams({
@@ -121,8 +139,11 @@ const Students = () => {
       });
       if (batchFilter) params.set("batch_id", batchFilter);
       if (paymentStatusFilter) params.set("payment_status", paymentStatusFilter);
+      if (statusFilter) params.set("status", statusFilter);
 
       const res = await api.get(`/students?${params.toString()}`);
+      if (requestId !== fetchRequestIdRef.current) return;
+
       const rawStudents = res.data?.data || res.data;
       setPagination(res.data?.pagination || {});
       setStudents(
@@ -131,16 +152,20 @@ const Students = () => {
         )
       );
     } catch (err) {
+      if (requestId !== fetchRequestIdRef.current) return;
       console.error(err);
       toast.error("Failed to load students");
     } finally {
-      setIsLoadingData(false);
+      if (requestId === fetchRequestIdRef.current) {
+        setIsLoadingData(false);
+      }
     }
   };
 
   const handleClearFilters = () => {
     setBatchFilter("");
     setPaymentStatusFilter("");
+    setStatusFilter("");
   };
 
   const handleDelete = (id) => {
@@ -270,11 +295,7 @@ const Students = () => {
       accessor: "status",
       skeleton: () => <div className="h-6 bg-gray-200 rounded-full w-20"></div>,
       render: (value) => {
-        const isActive =
-          String(value) === "1" ||
-          value === true ||
-          value === "true" ||
-          value === "active";
+        const isActive = isStudentActive(value);
         return (
           <span
             className={`px-2.5 py-1 text-xs font-bold rounded-full ${isActive ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}
@@ -414,6 +435,23 @@ const Students = () => {
                       className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#f97316]/20 focus:border-[#f97316] transition-all font-medium appearance-none"
                     >
                       {PAYMENT_STATUS_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="text-[10px] font-bold text-gray-500 uppercase tracking-widest block mb-1.5">
+                      Status
+                    </label>
+                    <select
+                      value={statusFilter}
+                      onChange={(e) => setStatusFilter(e.target.value)}
+                      className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#f97316]/20 focus:border-[#f97316] transition-all font-medium appearance-none"
+                    >
+                      {STATUS_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
                           {opt.label}
                         </option>
